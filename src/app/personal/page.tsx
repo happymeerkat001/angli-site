@@ -63,6 +63,15 @@ export default async function PersonalPage() {
       <section>
         <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent">Personal</p>
         <h1 className="mt-3 font-serif text-5xl font-semibold tracking-tight text-ink">Personal dashboard</h1>
+        <a
+          href="https://weekly-family-planner.mr-angli.chatgpt.site"
+          rel="noreferrer"
+          className="mt-6 inline-flex items-center gap-3 rounded-full border border-line bg-card px-5 py-3 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+        >
+          <CalendarDays className="h-4 w-4 text-accent" aria-hidden="true" />
+          Weekly Family Planner
+          <span className="text-xs font-normal text-muted">Sign-in required</span>
+        </a>
       </section>
 
       <section className="rounded-[2rem] border border-line bg-card p-7 shadow-sm shadow-ink/5" aria-labelledby="calendar-heading">
