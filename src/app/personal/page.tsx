@@ -31,17 +31,26 @@ function durationLabel(durationMinutes: number) {
 
 const googleFlightsUrl = "https://www.google.com/travel/flights";
 
+async function readOptionalCache<T>(read: () => Promise<T>): Promise<T | null> {
+  try {
+    return await read();
+  } catch {
+    console.warn(`Personal dashboard cache unavailable: ${read.name}`);
+    return null;
+  }
+}
+
 export default async function PersonalPage() {
   const now = new Date();
   const summerStartLooking = subtractMonths(fareSearch.departureDate, 8);
   const summerInWindow = isWithinLookaheadWindow(now, fareSearch.departureDate, 8);
   const [agenda, flightState, cruiseState, schedulePhotoState, newsState, stockState] = await Promise.all([
     getCalendarAgenda(),
-    readFlightState(),
-    readCruiseState(),
-    readSchedulePhotoState(),
-    readNewsState(),
-    readStockState(),
+    readOptionalCache(readFlightState),
+    readOptionalCache(readCruiseState),
+    readOptionalCache(readSchedulePhotoState),
+    readOptionalCache(readNewsState),
+    readOptionalCache(readStockState),
   ]);
   const flights = flightState?.flights ?? [];
   const anywhere = flightState?.anywhere ?? { status: "error" as const, message: "Flight data not loaded yet — press Refresh flights" };
